@@ -26,3 +26,6 @@ Custom defined classes that inherit or override methods have their attributes tr
 
 ### Compile Time Class Definition
 Classes for now will be created at compile time instead of runtime as in python. The consequences of this include the "__new__" method not being evaluated at runtime as it normally would in python. This could possibly be alieviated by running the code in python space during the compiling of python to c to attempt to evaluate the __new__ code before c compilation.
+
+### Types at Runtime
+Constructors for classes will be functions that return a new instance of the object. Calling `type()` on an object returns this function and the parents will be a tuple of pointers to these functions. Checking `isinstance()` of an object involves performing a search on the ancestors of an object.
