@@ -214,3 +214,6 @@ void func(va_start_t* start, ...){
 void func_base(int arg1, int arg2, int arg3, int arg4, tuple_t* args, dict_t* kwargs){}
 func(VAR_ARGS(1, 2, DICT_ITEM("arg3", 3), DICT_ITEM("arg4", 4), pack_args(new_tuple(VAR_ARGS(1, 2, 3))), pack_kwargs(new_dict(VAR_ARGS(DICT_ITEM("arg5", 5), DICT_ITEM("arg6", 6))))))
 ```
+
+### Summary
+Function definitions influence the formatting of function calls and not the other way around. If the function accepts no variable arguments (no *args or **kwargs), then the function definition and calls will be in the [format specified for both](#Both)
