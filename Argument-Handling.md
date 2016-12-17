@@ -216,4 +216,4 @@ func(VAR_ARGS(1, 2, DICT_ITEM("arg3", 3), DICT_ITEM("arg4", 4), pack_args(new_tu
 ```
 
 ### Summary
-Function definitions influence the formatting of function calls and not the other way around. If the function accepts no variable arguments (no *args or **kwargs), then the function definition and calls will be in the [format specified for both](#both).
+Function definitions influence the formatting of function calls and not the other way around. If the function accepts no variable arguments (no *args or **kwargs), then the function definition and calls will be in the [format specified for both](#both). Otherwise, one of the formats for extra positional, keyword, or both arguments will be used depending on if the function accepts either. 
