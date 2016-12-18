@@ -217,3 +217,8 @@ func(VAR_ARGS(1, 2, DICT_ITEM("arg3", 3), DICT_ITEM("arg4", 4), pack_args(new_tu
 
 ### Summary
 Function definitions influence the formatting of function calls and not the other way around. If the function accepts no variable arguments (no *args or **kwargs), then the function definition and calls will be in the [format specified for both](#both). Otherwise, one of the formats for extra positional, keyword, or both arguments will be used depending on if the function accepts either. 
+
+## Alternate Argument Handling
+Since functions are also objects, python functions should be represented as objects/structs in c space. To call python objects/functions in c space, there will be a hidden attribute in the struct (__exec__) that represents what would run if the python function was called. A macro (CALL) will act as a wrapper that calls this attribute.
+
+Classes will have an __exec__ attribute and also act as classes when checking for instances.
